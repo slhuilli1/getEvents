@@ -20,14 +20,15 @@ class PageParser {
         return $matches[1] ?? null;
     }
 	
-	/**
+	
+public function getEventSeriesUrl(): ?string
+/**
  * Extrait l'URL principale de l'EventSeries depuis un élément <link>
  * portant itemprop="url", enfant du conteneur itemtype="https://schema.org/EventSeries".
  * La valeur est dans l'attribut href.
  *
  * @return string|null  L'URL de la série, ou null si absente
  */
-public function getEventSeriesUrl(): ?string
 {
     preg_match(
         '/itemtype=["\']https:\/\/schema\.org\/EventSeries["\'][^>]*>.*?<link[^>]+itemprop=["\']url["\'][^>]+href=["\']([^"\']*)["\'][^>]*>/is',
@@ -38,20 +39,21 @@ public function getEventSeriesUrl(): ?string
 }
 
 	
-	/**
- * Extrait toutes les valeurs textuelles des itemprop="name" trouvés dans le HTML,
- * quelle que soit la balise porteuse (h1, h2, span, div…).
- *
- * Utile ici car la page contient plusieurs "name" : le nom de la série,
- * des lieux, des organisateurs, des offres, etc.
- *
- * @return array  Tableau indexé de toutes les valeurs name trouvées
- */
-public function getAllNames(): array
-{
-      preg_match_all('/<[^>]+itemprop=["\']name["\'][^>]*>([^<]+)</i', $this->html, $matches);
-    return array_values(array_filter(array_map('trim', $matches[1])));
-}
+
+	public function getAllNames(): array
+		/**
+		 * Extrait toutes les valeurs textuelles des itemprop="name" trouvés dans le HTML,
+		 * quelle que soit la balise porteuse (h1, h2, span, div…).
+		 *
+		 * Utile ici car la page contient plusieurs "name" : le nom de la série,
+		 * des lieux, des organisateurs, des offres, etc.
+		 *
+		 * @return array  Tableau indexé de toutes les valeurs name trouvées
+		 */
+	{
+		  preg_match_all('/<[^>]+itemprop=["\']name["\'][^>]*>([^<]+)</i', $this->html, $matches);
+		return array_values(array_filter(array_map('trim', $matches[1])));
+	}
 	
 	public function getEventSeriesDescription(): ?string{
 		// On s'assure d'être dans le contexte itemtype="https://schema.org/EventSeries"
